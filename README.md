@@ -7,14 +7,24 @@ Aplikasi katalog produk e-commerce sederhana yang dibangun menggunakan **React N
 - Program Studi : Sistem Informasi
 
 ## Fitur Utama
-- **Integrasi REST API (`axios` & `fetch`):** Mengambil data 20 produk secara asinkron dari publik API (`https://fakestoreapi.com/products`) menggunakan `async/await` dan `useEffect`.
+
+### Level 1 — Fitur Wajib (Core)
+- **Integrasi REST API (`axios`):** Mengambil data 20 produk secara asinkron dari publik API (`https://fakestoreapi.com/products`) menggunakan `async/await`, `try/catch/finally`, dan `useEffect` (dependency array `[]`).
 - **Pola 3-State (*Loading / Success / Error*):**
   - *Loading*: Menampilkan indikator *spinner* (`ActivityIndicator`) saat data sedang dimuat.
-  - *Error*: Menampilkan pesan kesalahan beserta tombol **"Coba Lagi"** (`TouchableOpacity`) jika koneksi gagal.
+  - *Error*: Menampilkan pesan kesalahan beserta tombol **"Coba Lagi"** (`TouchableOpacity`) yang memanggil ulang fungsi fetch jika koneksi gagal.
   - *Success*: Menampilkan daftar katalog produk.
-- **Daftar Produk (`FlatList`):** Menampilkan daftar kartu produk yang dapat di-scroll dengan efisien, berisi foto produk, judul (maksimal 2 baris), harga (`$`), dan rating (`⭐`).
-- **Header Daftar (`ListHeaderComponent`):** Menampilkan total jumlah produk yang tersedia di bagian atas daftar.
-- **Pull-to-Refresh:** Pengguna dapat menarik layar ke bawah untuk memuat ulang data produk terbaru secara langsung.
+- **Daftar Produk (`FlatList`):** Menampilkan daftar kartu produk yang dapat di-scroll dengan efisien, dilengkapi `keyExtractor`, label kategori, foto produk, judul (maksimal 2 baris), harga (`$`), serta rating & jumlah ulasan (`⭐`).
+
+### Level 2 — Fitur Pengembangan
+- **Pull-to-Refresh:** Pengguna dapat menarik layar ke bawah (`refreshing` & `onRefresh`) untuk memuat ulang data produk terbaru secara langsung.
+- **Search / Filter:** Kolom pencarian (`TextInput`) dengan tombol hapus cepat (`✕`) untuk memfilter produk berdasarkan nama secara lokal (*client-side*).
+- **Filter Kategori:** Deretan tombol/chip horizontal (*All*, *electronics*, *jewelery*, *men's clothing*, *women's clothing*) untuk menyaring produk berdasarkan kategori tertentu.
+- **Layar Detail Produk (Modal Full-Screen):** Mengetuk kartu produk akan membuka `Modal` *full-screen* yang menampilkan foto berukuran besar, kategori, judul lengkap, harga, rating, dan deskripsi produk tanpa tembus ke halaman sebelumnya.
+- **Empty State:** Menampilkan tampilan ramah (`ListEmptyComponent`) apabila hasil pencarian atau filter kategori tidak menemukan produk.
+
+### Level 3 — Fitur Bonus
+- **Sorting Harga:** Tombol pengurutan untuk mengatur tampilan produk berdasarkan **Default**, **Termurah ↑** (*ascending*), atau **Termahal ↓** (*descending*).
 
 ## Teknologi yang Digunakan
 - [React Native](https://reactnative.dev/)
@@ -63,5 +73,7 @@ shop-catalog/
    - Atau tekan `a` untuk membuka di emulator Android, `i` untuk simulator iOS, dan `w` untuk menjalankan di browser web.
 
 ## Screenshot dari Handphone
-<img width="280" alt="tp22 1" src="https://github.com/user-attachments/assets/26389238-9cfb-4613-bd3a-8464917de12e" />
-<img width="280" alt="tp22" src="https://github.com/user-attachments/assets/00bcf901-8e8c-4ffa-a793-dd2da895eb2f" />
+<img width="280" alt="tp22 2" src="https://github.com/user-attachments/assets/4f33c789-c95b-4d32-a3db-52f67899a586" />
+<img width="280" alt="tp22 1" src="https://github.com/user-attachments/assets/7ec580ff-d7ae-40b1-939c-a63b57600d3b" />
+<img width="280" alt="tp22" src="https://github.com/user-attachments/assets/5064f81f-fffa-4c2d-aff0-879fa3302edf" />
+
