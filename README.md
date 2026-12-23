@@ -40,7 +40,7 @@ shop-catalog/
 
 1. **Clone repositori ini**
    ```bash
-   git clone []
+   git clone [https://github.com/BryanSL32/shop-catalog.git]
    ```
 
 2. **Masuk ke direktori proyek**
